@@ -13,16 +13,7 @@ import {
   collection,
   getDocs
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBLTFByf7HB0lNE8LRpkI7TVCw3Hk98E-0",
-  authDomain: "storm-league-ae1bb.firebaseapp.com",
-  projectId: "storm-league-ae1bb",
-  storageBucket: "storm-league-ae1bb.firebasestorage.app",
-  messagingSenderId: "685222969720",
-  appId: "1:685222969720:web:7193182ebcc92f2cb5088d",
-  measurementId: "G-ZHJQ1P9VXS"
-};
+import { firebaseConfig } from "./firebase-config.js";
 
 
 const SUPER_ADMIN_HANDLE = "ale-fissure";
@@ -57,19 +48,22 @@ async function renderUsersManager() {
     const u = d.data();
     const perms = u.permissions || {};
     const row = document.createElement("div");
-    row.className = "panel";
-    row.style.marginBottom = "10px";
+    row.className = "admin-user";
 
     const checks = SECTIONS.map((sec) =>
-      `<label style="margin-right:10px;"><input type="checkbox" data-sec="${sec}" ${perms[sec] ? "checked" : ""}> ${sec}</label>`
+      `<label class="admin-check"><input type="checkbox" data-sec="${sec}" ${perms[sec] ? "checked" : ""}> ${sec}</label>`
     ).join("");
 
     row.innerHTML = `
-      <div><strong>${u.email || d.id}</strong> · rol: <code>${u.role || "editor"}</code></div>
-      <label><input type="checkbox" class="u-active" ${u.active ? "checked" : ""}> Activo</label>
-      <div>${checks}</div>
+      <div class="admin-user-head">
+        <div><strong></strong> <span class="chip"></span></div>
+        <label class="admin-check"><input type="checkbox" class="u-active" ${u.active ? "checked" : ""}> Activo</label>
+      </div>
+      <div class="admin-checks">${checks}</div>
       <button class="btn u-save" type="button">Guardar permisos</button>
     `;
+    row.querySelector("strong").textContent = u.email || d.id;
+    row.querySelector(".chip").textContent = u.role || "editor";
 
     row.querySelector(".u-save").addEventListener("click", async () => {
       const nextPerms = {};
@@ -87,13 +81,50 @@ async function renderUsersManager() {
   });
 }
 
+const ERROR_MESSAGES = {
+  "auth/invalid-credential": "Correo o contraseña incorrectos.",
+  "auth/wrong-password": "Correo o contraseña incorrectos.",
+  "auth/user-not-found": "No existe ninguna cuenta con ese correo en Firebase Authentication.",
+  "auth/invalid-email": "El correo no tiene un formato válido.",
+  "auth/too-many-requests": "Demasiados intentos. Espera unos minutos y vuelve a probar.",
+  "auth/user-disabled": "Esta cuenta está desactivada en Firebase.",
+  "auth/network-request-failed": "No hay conexión con Firebase. Revisa tu conexión a internet.",
+  "auth/operation-not-allowed": "El acceso con correo y contraseña no está activado en Firebase Authentication.",
+  "permission-denied": "Firestore ha denegado el acceso. Comprueba que las reglas de firestore.rules están publicadas en la consola de Firebase.",
+  "unavailable": "No se puede conectar con Firestore. Comprueba que la base de datos está creada en la consola de Firebase.",
+  "failed-precondition": "Firestore no está inicializado en este proyecto de Firebase."
+};
+
+function describeError(err) {
+  return ERROR_MESSAGES[err?.code] || `Error inesperado (${err?.code || "sin código"}): ${err?.message || err}`;
+}
+
+function setAuthMsg(text, tone = "") {
+  const el = $("auth-msg");
+  el.textContent = text;
+  el.dataset.tone = tone;
+}
+
+function showSetupHelp(user) {
+  setAuthMsg(
+    `Tu cuenta (${user.email}) ha iniciado sesión, pero no tiene permisos de administración. ` +
+    `Para ser super_admin, crea en Firestore el documento users/${user.uid} con los campos ` +
+    `role = "super_admin", email = "${user.email}", handle = "${SUPER_ADMIN_HANDLE}" y active = true.`,
+    "error"
+  );
+}
+
 $("login-form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  $("auth-msg").textContent = "";
+  const submit = e.submitter || $("login-form").querySelector("button[type=submit]");
+  setAuthMsg("Entrando…");
+  submit.disabled = true;
   try {
     await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
   } catch (err) {
-    $("auth-msg").textContent = "Error de acceso: " + err.message;
+    setAuthMsg("Error de acceso: " + describeError(err), "error");
+  } finally {
+    submit.disabled = false;
   }
 });
 
@@ -119,22 +150,53 @@ onAuthStateChanged(auth, async (user) => {
     return;
   }
 
-  const snap = await getDoc(doc(db, "users", user.uid));
-  const profile = snap.exists() ? snap.data() : null;
-  const superAdmin = isSuperAdminProfile(profile, user);
+  setAuthMsg("Comprobando permisos…");
 
-  if (!profile || (!superAdmin && !profile.active)) {
-    $("auth-msg").textContent = "Cuenta sin permisos activos. Pide a ale-fissure que apruebe tu usuario.";
+  let profile;
+  try {
+    const snap = await getDoc(doc(db, "users", user.uid));
+    profile = snap.exists() ? snap.data() : null;
+  } catch (err) {
+    setAuthMsg("No se pudo leer tu perfil: " + describeError(err), "error");
     await signOut(auth);
     return;
   }
 
+  const superAdmin = isSuperAdminProfile(profile, user);
+
+  if (!profile) {
+    try {
+      await setDoc(doc(db, "users", user.uid), {
+        email: user.email,
+        role: "editor",
+        active: false,
+        permissions: {}
+      });
+    } catch (err) {
+      console.warn("No se pudo registrar la solicitud de acceso:", err);
+    }
+    showSetupHelp(user);
+    await signOut(auth);
+    return;
+  }
+
+  if (!superAdmin && !profile.active) {
+    setAuthMsg(`Cuenta pendiente de aprobación. Pide a ${SUPER_ADMIN_HANDLE} que active tu usuario.`, "error");
+    await signOut(auth);
+    return;
+  }
+
+  setAuthMsg("");
   $("auth-box").hidden = true;
   $("panel-box").hidden = false;
   $("who").textContent = user.email;
-  $("role-badge").textContent = superAdmin ? " · super_admin (ale-fissure)" : " · editor";
+  $("role-badge").textContent = superAdmin ? ` · super_admin (${SUPER_ADMIN_HANDLE})` : " · editor";
   $("super-admin-box").hidden = !superAdmin;
 
-  if (superAdmin) await renderUsersManager();
-  await loadSection($("section-select").value);
+  try {
+    if (superAdmin) await renderUsersManager();
+    await loadSection($("section-select").value);
+  } catch (err) {
+    $("save-msg").textContent = "Error al cargar datos: " + describeError(err);
+  }
 });

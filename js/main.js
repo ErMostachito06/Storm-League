@@ -16,7 +16,8 @@
     document.getElementById('nav').replaceChildren(...D.config.sections.map(s =>
       h('a', { class: 'nav-link', href: '#' + s.id, 'data-nav': s.id },
         s.label,
-        s.badge === 'live' && anyLive ? h('span', { class: 'nav-live', title: 'Hay partidos en directo' }) : null)));
+        s.badge === 'live' && anyLive ? h('span', { class: 'nav-live', title: 'Hay partidos en directo' }) : null)),
+      h('a', { class: 'nav-link nav-admin', href: 'admin.html' }, 'Admin'));
 
     const bar = document.getElementById('demo-bar');
     if (D.config.demo) {
@@ -30,8 +31,10 @@
       h('div', { class: 'footer-brand' },
         h('img', { src: 'img/logo.webp', alt: '', width: 44, height: 44 }),
         h('div', null, h('b', null, L.name), h('p', null, L.tagline))),
-      h('ul', { class: 'footer-links' }, (D.config.socials || []).map(s =>
-        h('li', null, h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.name))))));
+      h('div', { class: 'footer-side' },
+        h('ul', { class: 'footer-links' }, (D.config.socials || []).map(s =>
+          h('li', null, h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.name)))),
+        h('a', { class: 'footer-admin', href: 'admin.html' }, 'Acceso administración'))));
   }
 
   (async function boot() {

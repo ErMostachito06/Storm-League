@@ -2,53 +2,106 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a12">
+  <meta name="robots" content="noindex">
   <title>Storm League · Administración</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&family=Michroma&display=swap">
+  <style>
+  :root {
+    color-scheme: dark;
+    --bg: #0a0a12;
+    --surface: #13131e;
+    --surface-2: #1c1c2c;
+    --line: #2b2b40;
+    --fg: #ecedf6;
+    --muted: #9b9db8;
+    --steel: #c5cad6;
+    --magenta: #ff3d8b;
+    --orange: #ff9d2e;
+    --good: #2fd6a2;
+    --bad: #ff5473;
+    --grad: linear-gradient(100deg, var(--magenta), var(--orange));
+    --font-display: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
+    --font-body: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-data: 'Barlow Semi Condensed', 'Barlow', system-ui, 'Segoe UI', sans-serif;
+  }
+  html { background: var(--bg); }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-body); }
+  [hidden] { display: none !important; }
+  </style>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main class="wrap view" id="app">
-    <h1>Panel de administración · Storm League</h1>
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="brand" href="index.html" aria-label="Storm League, volver a la web">
+        <img class="brand-logo" src="img/logo.webp" alt="" width="38" height="38">
+        <span class="brand-name">Storm League</span>
+      </a>
+      <nav class="nav admin-nav" aria-label="Administración">
+        <a class="nav-link" href="index.html">Volver a la web</a>
+      </nav>
+    </div>
+  </header>
 
-    <section class="panel" id="auth-box">
-      <h2>Iniciar sesión</h2>
-      <form id="login-form">
-        <label>Correo <input type="email" id="email" required></label>
-        <label>Contraseña <input type="password" id="password" required></label>
+  <main class="wrap view admin" id="app">
+    <div class="view-head">
+      <p class="eyebrow">Zona privada</p>
+      <h1 class="view-title">Panel de administración</h1>
+    </div>
+
+    <section class="panel admin-auth" id="auth-box" aria-labelledby="auth-title">
+      <h2 class="panel-title" id="auth-title">Iniciar sesión</h2>
+      <form id="login-form" class="admin-form">
+        <label class="admin-label">Correo
+          <input class="field" type="email" id="email" autocomplete="username" required>
+        </label>
+        <label class="admin-label">Contraseña
+          <input class="field" type="password" id="password" autocomplete="current-password" required>
+        </label>
         <button class="btn btn-primary" type="submit">Entrar</button>
       </form>
-      <p id="auth-msg"></p>
+      <p class="admin-msg" id="auth-msg" role="status" aria-live="polite"></p>
     </section>
 
-    <section class="panel" id="panel-box" hidden>
-      <div class="panel-head">
-        <div>
+    <section class="admin-panel" id="panel-box" hidden>
+      <div class="panel admin-session">
+        <div class="admin-who">
+          <span class="eyebrow">Sesión iniciada</span>
           <strong id="who"></strong>
           <small id="role-badge"></small>
         </div>
         <button class="btn" id="btn-logout" type="button">Cerrar sesión</button>
       </div>
 
-      <div id="super-admin-box" hidden>
-        <h3>Gestión de permisos de usuarios (solo ale-fissure)</h3>
-        <p>Los usuarios se registran con su correo/contraseña o se dan de alta en Auth; aquí activas su acceso y qué secciones editan.</p>
-        <div id="users-list"></div>
+      <div class="panel" id="super-admin-box" hidden>
+        <h2 class="panel-title">Permisos de usuarios</h2>
+        <p class="view-desc admin-desc">Los usuarios se registran con su correo y contraseña o se dan de alta en Auth; aquí activas su acceso y eliges qué secciones pueden editar.</p>
+        <div class="admin-users" id="users-list"></div>
       </div>
 
-      <div id="editor-box">
-        <h3>Editar datos de la liga (Firestore)</h3>
-        <label>Sección
-          <select id="section-select">
-            <option value="matches">matches</option>
-            <option value="stats">stats</option>
-            <option value="teams">teams</option>
-            <option value="config">config</option>
-            <option value="divisions">divisions</option>
-          </select>
-        </label>
-        <textarea id="json-editor" rows="16" style="width:100%;font-family:monospace;"></textarea>
-        <button class="btn btn-primary" id="btn-save-section" type="button">Guardar sección</button>
-        <p id="save-msg"></p>
+      <div class="panel" id="editor-box">
+        <div class="panel-head">
+          <h2 class="panel-title">Editar datos de la liga</h2>
+          <label class="admin-label admin-inline">Sección
+            <select class="field" id="section-select">
+              <option value="matches">matches</option>
+              <option value="stats">stats</option>
+              <option value="teams">teams</option>
+              <option value="config">config</option>
+              <option value="divisions">divisions</option>
+            </select>
+          </label>
+        </div>
+        <label class="sr" for="json-editor">Contenido JSON de la sección</label>
+        <textarea class="field admin-json" id="json-editor" rows="16" spellcheck="false"></textarea>
+        <div class="admin-actions">
+          <button class="btn btn-primary" id="btn-save-section" type="button">Guardar sección</button>
+          <p class="admin-msg" id="save-msg" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
   </main>
