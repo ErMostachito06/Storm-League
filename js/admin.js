@@ -57,19 +57,22 @@ async function renderUsersManager() {
     const u = d.data();
     const perms = u.permissions || {};
     const row = document.createElement("div");
-    row.className = "panel";
-    row.style.marginBottom = "10px";
+    row.className = "admin-user";
 
     const checks = SECTIONS.map((sec) =>
-      `<label style="margin-right:10px;"><input type="checkbox" data-sec="${sec}" ${perms[sec] ? "checked" : ""}> ${sec}</label>`
+      `<label class="admin-check"><input type="checkbox" data-sec="${sec}" ${perms[sec] ? "checked" : ""}> ${sec}</label>`
     ).join("");
 
     row.innerHTML = `
-      <div><strong>${u.email || d.id}</strong> · rol: <code>${u.role || "editor"}</code></div>
-      <label><input type="checkbox" class="u-active" ${u.active ? "checked" : ""}> Activo</label>
-      <div>${checks}</div>
+      <div class="admin-user-head">
+        <div><strong></strong> <span class="chip"></span></div>
+        <label class="admin-check"><input type="checkbox" class="u-active" ${u.active ? "checked" : ""}> Activo</label>
+      </div>
+      <div class="admin-checks">${checks}</div>
       <button class="btn u-save" type="button">Guardar permisos</button>
     `;
+    row.querySelector("strong").textContent = u.email || d.id;
+    row.querySelector(".chip").textContent = u.role || "editor";
 
     row.querySelector(".u-save").addEventListener("click", async () => {
       const nextPerms = {};

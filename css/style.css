@@ -278,3 +278,39 @@ tr.zone-down td:first-child { box-shadow: inset 3px 0 0 var(--bad); }
 .footer-links a:hover { color: var(--fg); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- administración ---------- */
+.admin-nav { justify-content: flex-end; }
+.admin { display: grid; gap: 1.25rem; }
+.admin .view-head { margin-bottom: 0; }
+.admin .panel { padding: 1.25rem; }
+.admin-panel { display: grid; gap: 1.25rem; }
+.admin-auth { max-width: 26rem; display: grid; gap: 1rem; border-top: 3px solid transparent; border-image: var(--grad) 1 0 0 0; }
+.admin-form { display: grid; gap: .9rem; }
+.admin-form .btn { justify-self: start; margin-top: .25rem; }
+.admin-label { display: grid; gap: .4rem; font: 600 .75rem var(--font-data); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.admin-label .field { color: var(--fg); text-transform: none; letter-spacing: normal; }
+.admin-label .field:focus { border-color: var(--orange); outline: none; }
+.admin-inline { grid-auto-flow: column; align-items: center; gap: .6rem; }
+.admin-inline .field { width: auto; min-width: 9rem; }
+.admin-msg { color: var(--steel); font-size: .95rem; }
+.admin-msg:empty { display: none; }
+.admin-session { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.admin-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .6rem; min-width: 0; }
+.admin-who .eyebrow { flex-basis: 100%; }
+.admin-who strong { font: 600 1.1rem var(--font-data); overflow-wrap: anywhere; }
+.admin-who small { color: var(--muted); font: 600 .85rem var(--font-data); letter-spacing: .04em; }
+.admin-desc { margin-block: .5rem 1rem; }
+.admin-users { display: grid; gap: .75rem; }
+.admin-user { display: grid; gap: .8rem; padding: 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); }
+.admin-user-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.admin-user-head strong { font-weight: 600; overflow-wrap: anywhere; }
+.admin-checks { display: flex; flex-wrap: wrap; gap: .5rem; }
+.admin-check { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .75rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); font: 600 .85rem var(--font-data); letter-spacing: .03em; }
+.admin-check:has(input:checked) { border-color: var(--orange); background: color-mix(in srgb, var(--orange) 14%, var(--surface)); }
+.admin-check input { accent-color: var(--orange); margin: 0; }
+.admin-user .btn { justify-self: start; }
+.admin-json { display: block; min-height: 22rem; resize: vertical; font: 400 .88rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2; }
+.admin-json:focus { border-color: var(--orange); outline: none; }
+.admin-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1rem; }
