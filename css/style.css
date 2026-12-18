@@ -44,7 +44,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nav-link:hover { color: var(--fg); }
 .nav-link[aria-current="page"] { color: var(--fg); }
 .nav-link[aria-current="page"]::after { content: ""; position: absolute; left: .6rem; right: .6rem; bottom: .15rem; height: 2px; border-radius: 2px; background: var(--grad); }
-.nav-live { display: inline-block; width: .45rem; height: .45rem; margin-left: .4rem; border-radius: 50%; background: var(--magenta); vertical-align: middle; animation: pulse 1.4s ease-in-out infinite; }
+  .nav-admin { margin-left: .35rem; border: 1px solid var(--line); }
+  .nav-admin:hover, .nav-admin:focus-visible { border-color: var(--muted); }
+  .nav-live { display: inline-block; width: .45rem; height: .45rem; margin-left: .4rem; border-radius: 50%; background: var(--magenta); vertical-align: middle; animation: pulse 1.4s ease-in-out infinite; }
 
 /* ---------- portada ---------- */
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--bg); isolation: isolate; }

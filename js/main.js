@@ -16,7 +16,8 @@
     document.getElementById('nav').replaceChildren(...D.config.sections.map(s =>
       h('a', { class: 'nav-link', href: '#' + s.id, 'data-nav': s.id },
         s.label,
-        s.badge === 'live' && anyLive ? h('span', { class: 'nav-live', title: 'Hay partidos en directo' }) : null)));
+        s.badge === 'live' && anyLive ? h('span', { class: 'nav-live', title: 'Hay partidos en directo' }) : null)),
+      h('a', { class: 'nav-link nav-admin', href: 'admin.html' }, 'Admin'));
 
     const bar = document.getElementById('demo-bar');
     if (D.config.demo) {
