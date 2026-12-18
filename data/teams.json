@@ -1,0 +1,1022 @@
+[
+  {
+    "id": "nebula-boost",
+    "name": "Nébula Boost",
+    "tag": "NEB",
+    "division": "elite",
+    "color": "#d03838",
+    "players": [
+      {
+        "id": "nebula-boost-guok",
+        "nick": "Guok",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "nebula-boost-fegun",
+        "nick": "FEGUN",
+        "role": "Titular"
+      },
+      {
+        "id": "nebula-boost-hukaus",
+        "nick": "Hukaus",
+        "role": "Titular"
+      },
+      {
+        "id": "nebula-boost-saez",
+        "nick": "Saez",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "trueno-gaming",
+    "name": "Trueno Gaming",
+    "tag": "TRU",
+    "division": "elite",
+    "color": "#d5b234",
+    "players": [
+      {
+        "id": "trueno-gaming-fezeez",
+        "nick": "Fezeez",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "trueno-gaming-roliz",
+        "nick": "Roliz",
+        "role": "Titular"
+      },
+      {
+        "id": "trueno-gaming-botaix",
+        "nick": "Botaix",
+        "role": "Titular"
+      },
+      {
+        "id": "trueno-gaming-neveok",
+        "nick": "Neveok",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "vortice-aereo",
+    "name": "Vórtice Aéreo",
+    "tag": "VOR",
+    "division": "elite",
+    "color": "#79d731",
+    "players": [
+      {
+        "id": "vortice-aereo-peboon",
+        "nick": "Peboon",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "vortice-aereo-jaon",
+        "nick": "Jaon",
+        "role": "Titular"
+      },
+      {
+        "id": "vortice-aereo-voez",
+        "nick": "Voez",
+        "role": "Titular"
+      },
+      {
+        "id": "vortice-aereo-jazaus",
+        "nick": "Jazaus",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "kraken-riders",
+    "name": "Kraken Riders",
+    "tag": "KRA",
+    "division": "elite",
+    "color": "#2fd96b",
+    "players": [
+      {
+        "id": "kraken-riders-jaix",
+        "nick": "Jaix",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "kraken-riders-rook",
+        "nick": "Rook",
+        "role": "Titular"
+      },
+      {
+        "id": "kraken-riders-bohuk",
+        "nick": "BOHUK",
+        "role": "Titular"
+      },
+      {
+        "id": "kraken-riders-vook",
+        "nick": "Vook",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "ciclon-esports",
+    "name": "Ciclón Esports",
+    "tag": "CIC",
+    "division": "elite",
+    "color": "#24cae4",
+    "players": [
+      {
+        "id": "ciclon-esports-xeix",
+        "nick": "Xeix",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "ciclon-esports-jaus",
+        "nick": "Jaus",
+        "role": "Titular"
+      },
+      {
+        "id": "ciclon-esports-jamiez",
+        "nick": "Jamiez",
+        "role": "Titular"
+      },
+      {
+        "id": "ciclon-esports-vokan",
+        "nick": "VOKAN",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "relampago-fc",
+    "name": "Relámpago FC",
+    "tag": "REL",
+    "division": "elite",
+    "color": "#2434e4",
+    "players": [
+      {
+        "id": "relampago-fc-riar",
+        "nick": "Riar",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "relampago-fc-sadiar",
+        "nick": "Sadiar",
+        "role": "Titular"
+      },
+      {
+        "id": "relampago-fc-koez",
+        "nick": "Koez",
+        "role": "Titular"
+      },
+      {
+        "id": "relampago-fc-voon",
+        "nick": "Voon",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "cumulus-club",
+    "name": "Cumulus Club",
+    "tag": "CUM",
+    "division": "elite",
+    "color": "#a82ade",
+    "players": [
+      {
+        "id": "cumulus-club-romos",
+        "nick": "Romos",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "cumulus-club-veix",
+        "nick": "Veix",
+        "role": "Titular"
+      },
+      {
+        "id": "cumulus-club-vever",
+        "nick": "Vever",
+        "role": "Titular"
+      },
+      {
+        "id": "cumulus-club-netox",
+        "nick": "Netox",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "monzon-gaming",
+    "name": "Monzón Gaming",
+    "tag": "MON",
+    "division": "elite",
+    "color": "#e42487",
+    "players": [
+      {
+        "id": "monzon-gaming-kajaz",
+        "nick": "Kajaz",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "monzon-gaming-fenea",
+        "nick": "Fenea",
+        "role": "Titular"
+      },
+      {
+        "id": "monzon-gaming-midia",
+        "nick": "Midia",
+        "role": "Titular"
+      },
+      {
+        "id": "monzon-gaming-lunius",
+        "nick": "LUNIUS",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "huracan-drift",
+    "name": "Huracán Drift",
+    "tag": "HUR",
+    "division": "elite",
+    "color": "#dd5b2b",
+    "players": [
+      {
+        "id": "huracan-drift-luboix",
+        "nick": "Luboix",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "huracan-drift-toluz",
+        "nick": "Toluz",
+        "role": "Titular"
+      },
+      {
+        "id": "huracan-drift-peus",
+        "nick": "Peus",
+        "role": "Titular"
+      },
+      {
+        "id": "huracan-drift-kaar",
+        "nick": "Kaar",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "galerna-esports",
+    "name": "Galerna eSports",
+    "tag": "GAL",
+    "division": "elite",
+    "color": "#d9e226",
+    "players": [
+      {
+        "id": "galerna-esports-xeon",
+        "nick": "Xeon",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "galerna-esports-koves",
+        "nick": "Koves",
+        "role": "Titular"
+      },
+      {
+        "id": "galerna-esports-neon",
+        "nick": "Neon",
+        "role": "Titular"
+      },
+      {
+        "id": "galerna-esports-kakok",
+        "nick": "Kakok",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "borrasca-boost",
+    "name": "Borrasca Boost",
+    "tag": "BOR",
+    "division": "elite",
+    "color": "#52d038",
+    "players": [
+      {
+        "id": "borrasca-boost-kanear",
+        "nick": "Kanear",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "borrasca-boost-rykoa",
+        "nick": "Rykoa",
+        "role": "Titular"
+      },
+      {
+        "id": "borrasca-boost-miar",
+        "nick": "Miar",
+        "role": "Titular"
+      },
+      {
+        "id": "borrasca-boost-mopear",
+        "nick": "Mopear",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "aurora-flip",
+    "name": "Aurora Flip",
+    "tag": "AUR",
+    "division": "elite",
+    "color": "#34d597",
+    "players": [
+      {
+        "id": "aurora-flip-hubaez",
+        "nick": "Hubaez",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "aurora-flip-kadik",
+        "nick": "Kadik",
+        "role": "Titular"
+      },
+      {
+        "id": "aurora-flip-diix",
+        "nick": "Diix",
+        "role": "Titular"
+      },
+      {
+        "id": "aurora-flip-nepez",
+        "nick": "Nepez",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "eclipse-racing",
+    "name": "Eclipse Racing",
+    "tag": "ECL",
+    "division": "master",
+    "color": "#3394d5",
+    "players": [
+      {
+        "id": "eclipse-racing-zaok",
+        "nick": "Zaok",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "eclipse-racing-niliix",
+        "nick": "Niliix",
+        "role": "Titular"
+      },
+      {
+        "id": "eclipse-racing-vous",
+        "nick": "Vous",
+        "role": "Titular"
+      },
+      {
+        "id": "eclipse-racing-koar",
+        "nick": "Koar",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "titan-aereo",
+    "name": "Titán Aéreo",
+    "tag": "TIT",
+    "division": "master",
+    "color": "#5235d3",
+    "players": [
+      {
+        "id": "titan-aereo-riez",
+        "nick": "Riez",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "titan-aereo-kuok",
+        "nick": "Kuok",
+        "role": "Titular"
+      },
+      {
+        "id": "titan-aereo-huryr",
+        "nick": "Huryr",
+        "role": "Titular"
+      },
+      {
+        "id": "titan-aereo-feok",
+        "nick": "Feok",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "pulso-digital",
+    "name": "Pulso Digital",
+    "tag": "PUL",
+    "division": "master",
+    "color": "#cc37d1",
+    "players": [
+      {
+        "id": "pulso-digital-bokaz",
+        "nick": "Bokaz",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "pulso-digital-huok",
+        "nick": "HUOK",
+        "role": "Titular"
+      },
+      {
+        "id": "pulso-digital-lusaix",
+        "nick": "Lusaix",
+        "role": "Titular"
+      },
+      {
+        "id": "pulso-digital-ryon",
+        "nick": "RYON",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "zafiro-boost",
+    "name": "Zafiro Boost",
+    "tag": "ZAF",
+    "division": "master",
+    "color": "#db2d59",
+    "players": [
+      {
+        "id": "zafiro-boost-peix",
+        "nick": "PEIX",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "zafiro-boost-voix",
+        "nick": "Voix",
+        "role": "Titular"
+      },
+      {
+        "id": "zafiro-boost-mius",
+        "nick": "Mius",
+        "role": "Titular"
+      },
+      {
+        "id": "zafiro-boost-jaok",
+        "nick": "Jaok",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "onix-esports",
+    "name": "Ónix Esports",
+    "tag": "ONI",
+    "division": "master",
+    "color": "#e38a25",
+    "players": [
+      {
+        "id": "onix-esports-nipex",
+        "nick": "Nipex",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "onix-esports-nikan",
+        "nick": "Nikan",
+        "role": "Titular"
+      },
+      {
+        "id": "onix-esports-lius",
+        "nick": "Lius",
+        "role": "Titular"
+      },
+      {
+        "id": "onix-esports-sanis",
+        "nick": "Sanis",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "fenix-rocket",
+    "name": "Fénix Rocket",
+    "tag": "FEN",
+    "division": "master",
+    "color": "#a0d038",
+    "players": [
+      {
+        "id": "fenix-rocket-neus",
+        "nick": "Neus",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "fenix-rocket-zaboix",
+        "nick": "Zaboix",
+        "role": "Titular"
+      },
+      {
+        "id": "fenix-rocket-tavoa",
+        "nick": "Tavoa",
+        "role": "Titular"
+      },
+      {
+        "id": "fenix-rocket-nehuus",
+        "nick": "Nehuus",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "lince-gaming",
+    "name": "Lince Gaming",
+    "tag": "LIN",
+    "division": "master",
+    "color": "#2bdd3d",
+    "players": [
+      {
+        "id": "lince-gaming-zavoix",
+        "nick": "Zavoix",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "lince-gaming-xefear",
+        "nick": "Xefear",
+        "role": "Titular"
+      },
+      {
+        "id": "lince-gaming-near",
+        "nick": "Near",
+        "role": "Titular"
+      },
+      {
+        "id": "lince-gaming-dikuez",
+        "nick": "Dikuez",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "cobalto-fc",
+    "name": "Cobalto FC",
+    "tag": "COB",
+    "division": "master",
+    "color": "#29dfca",
+    "players": [
+      {
+        "id": "cobalto-fc-vozeon",
+        "nick": "Vozeon",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "cobalto-fc-konear",
+        "nick": "Konear",
+        "role": "Titular"
+      },
+      {
+        "id": "cobalto-fc-xekor",
+        "nick": "Xekor",
+        "role": "Titular"
+      },
+      {
+        "id": "cobalto-fc-pezez",
+        "nick": "PEZEZ",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "atlas-riders",
+    "name": "Atlas Riders",
+    "tag": "ATL",
+    "division": "master",
+    "color": "#2d67db",
+    "players": [
+      {
+        "id": "atlas-riders-femos",
+        "nick": "Femos",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "atlas-riders-boniez",
+        "nick": "Boniez",
+        "role": "Titular"
+      },
+      {
+        "id": "atlas-riders-zaar",
+        "nick": "Zaar",
+        "role": "Titular"
+      },
+      {
+        "id": "atlas-riders-digua",
+        "nick": "Digua",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "nitro-norte",
+    "name": "Nitro Norte",
+    "tag": "NIT",
+    "division": "master",
+    "color": "#7b26e2",
+    "players": [
+      {
+        "id": "nitro-norte-sakoa",
+        "nick": "Sakoa",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "nitro-norte-ditoix",
+        "nick": "Ditoix",
+        "role": "Titular"
+      },
+      {
+        "id": "nitro-norte-luar",
+        "nick": "LUAR",
+        "role": "Titular"
+      },
+      {
+        "id": "nitro-norte-boix",
+        "nick": "Boix",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "sirocco-club",
+    "name": "Sirocco Club",
+    "tag": "SIR",
+    "division": "master",
+    "color": "#e128b5",
+    "players": [
+      {
+        "id": "sirocco-club-veok",
+        "nick": "Veok",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "sirocco-club-rirous",
+        "nick": "Rirous",
+        "role": "Titular"
+      },
+      {
+        "id": "sirocco-club-bodis",
+        "nick": "Bodis",
+        "role": "Titular"
+      },
+      {
+        "id": "sirocco-club-jaluix",
+        "nick": "Jaluix",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "cierzo-gaming",
+    "name": "Cierzo Gaming",
+    "tag": "CIE",
+    "division": "master",
+    "color": "#d83330",
+    "players": [
+      {
+        "id": "cierzo-gaming-rymik",
+        "nick": "Rymik",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "cierzo-gaming-miok",
+        "nick": "MIOK",
+        "role": "Titular"
+      },
+      {
+        "id": "cierzo-gaming-zebox",
+        "nick": "Zebox",
+        "role": "Titular"
+      },
+      {
+        "id": "cierzo-gaming-kupea",
+        "nick": "Kupea",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "cometa-joven",
+    "name": "Cometa Joven",
+    "tag": "COM",
+    "division": "level",
+    "color": "#d9b72f",
+    "players": [
+      {
+        "id": "cometa-joven-vovoix",
+        "nick": "Vovoix",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "cometa-joven-nius",
+        "nick": "Nius",
+        "role": "Titular"
+      },
+      {
+        "id": "cometa-joven-ririn",
+        "nick": "Ririn",
+        "role": "Titular"
+      },
+      {
+        "id": "cometa-joven-taix",
+        "nick": "TAIX",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "brujula-esports",
+    "name": "Brújula Esports",
+    "tag": "BRU",
+    "division": "level",
+    "color": "#77d137",
+    "players": [
+      {
+        "id": "brujula-esports-neluix",
+        "nick": "Neluix",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "brujula-esports-kaok",
+        "nick": "Kaok",
+        "role": "Titular"
+      },
+      {
+        "id": "brujula-esports-neez",
+        "nick": "Neez",
+        "role": "Titular"
+      },
+      {
+        "id": "brujula-esports-jalia",
+        "nick": "Jalia",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "delta-boost",
+    "name": "Delta Boost",
+    "tag": "DEL",
+    "division": "level",
+    "color": "#2eda6d",
+    "players": [
+      {
+        "id": "delta-boost-ryria",
+        "nick": "Ryria",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "delta-boost-lukon",
+        "nick": "Lukon",
+        "role": "Titular"
+      },
+      {
+        "id": "delta-boost-tapex",
+        "nick": "Tapex",
+        "role": "Titular"
+      },
+      {
+        "id": "delta-boost-miriix",
+        "nick": "Miriix",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "mistral-rookies",
+    "name": "Mistral Rookies",
+    "tag": "MIS",
+    "division": "level",
+    "color": "#35bcd3",
+    "players": [
+      {
+        "id": "mistral-rookies-pekoo",
+        "nick": "Pekoo",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "mistral-rookies-taguus",
+        "nick": "Taguus",
+        "role": "Titular"
+      },
+      {
+        "id": "mistral-rookies-pesaok",
+        "nick": "Pesaok",
+        "role": "Titular"
+      },
+      {
+        "id": "mistral-rookies-veboo",
+        "nick": "Veboo",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "faro-gaming",
+    "name": "Faro Gaming",
+    "tag": "FAR",
+    "division": "level",
+    "color": "#3943cf",
+    "players": [
+      {
+        "id": "faro-gaming-rilia",
+        "nick": "Rilia",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "faro-gaming-liix",
+        "nick": "Liix",
+        "role": "Titular"
+      },
+      {
+        "id": "faro-gaming-taus",
+        "nick": "TAUS",
+        "role": "Titular"
+      },
+      {
+        "id": "faro-gaming-sakua",
+        "nick": "SAKUA",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "quimera-fc",
+    "name": "Quimera FC",
+    "tag": "QUI",
+    "division": "level",
+    "color": "#a831d8",
+    "players": [
+      {
+        "id": "quimera-fc-nimoon",
+        "nick": "Nimoon",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "quimera-fc-zamiix",
+        "nick": "Zamiix",
+        "role": "Titular"
+      },
+      {
+        "id": "quimera-fc-kuzear",
+        "nick": "Kuzear",
+        "role": "Titular"
+      },
+      {
+        "id": "quimera-fc-totoez",
+        "nick": "Totoez",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "rayo-sur",
+    "name": "Rayo Sur",
+    "tag": "RAY",
+    "division": "level",
+    "color": "#db2d84",
+    "players": [
+      {
+        "id": "rayo-sur-vokun",
+        "nick": "Vokun",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "rayo-sur-toar",
+        "nick": "Toar",
+        "role": "Titular"
+      },
+      {
+        "id": "rayo-sur-nezak",
+        "nick": "Nezak",
+        "role": "Titular"
+      },
+      {
+        "id": "rayo-sur-kaez",
+        "nick": "Kaez",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "vendaval-club",
+    "name": "Vendaval Club",
+    "tag": "VEN",
+    "division": "level",
+    "color": "#d06338",
+    "players": [
+      {
+        "id": "vendaval-club-moon",
+        "nick": "Moon",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "vendaval-club-pebok",
+        "nick": "PEBOK",
+        "role": "Titular"
+      },
+      {
+        "id": "vendaval-club-guvoo",
+        "nick": "Guvoo",
+        "role": "Titular"
+      },
+      {
+        "id": "vendaval-club-kanen",
+        "nick": "Kanen",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "neon-riders",
+    "name": "Neón Riders",
+    "tag": "NEO",
+    "division": "level",
+    "color": "#d5e127",
+    "players": [
+      {
+        "id": "neon-riders-ryxea",
+        "nick": "Ryxea",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "neon-riders-gurous",
+        "nick": "Gurous",
+        "role": "Titular"
+      },
+      {
+        "id": "neon-riders-lunix",
+        "nick": "Lunix",
+        "role": "Titular"
+      },
+      {
+        "id": "neon-riders-likoo",
+        "nick": "Likoo",
+        "role": "Suplente"
+      }
+    ]
+  },
+  {
+    "id": "marea-aerea",
+    "name": "Marea Aérea",
+    "tag": "MAR",
+    "division": "level",
+    "color": "#4bd633",
+    "players": [
+      {
+        "id": "marea-aerea-vekus",
+        "nick": "Vekus",
+        "role": "Titular",
+        "captain": true
+      },
+      {
+        "id": "marea-aerea-zeon",
+        "nick": "Zeon",
+        "role": "Titular"
+      },
+      {
+        "id": "marea-aerea-niez",
+        "nick": "Niez",
+        "role": "Titular"
+      },
+      {
+        "id": "marea-aerea-riix",
+        "nick": "Riix",
+        "role": "Suplente"
+      }
+    ]
+  }
+]

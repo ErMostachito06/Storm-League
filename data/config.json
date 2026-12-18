@@ -1,0 +1,46 @@
+{
+  "demo": false,
+
+  "league": {
+    "name": "Storm League",
+    "game": "Rocket League",
+    "season": "Temporada 1",
+    "tagline": "La liga de Rocket League con tres divisiones: Élite, Máster y Level."
+  },
+
+  "format": "Series al mejor de 5 partidas",
+
+  "points": { "win": 3, "loss": 0 },
+
+  "stream": {
+    "platform": "Twitch",
+    "url": "https://www.twitch.tv/",
+    "cta": "Ver en Twitch"
+  },
+
+  "divisions": [
+    { "id": "elite",  "name": "Élite",  "tier": "Primera División", "color": "#ffa63d", "promote": 0, "relegate": 2 },
+    { "id": "master", "name": "Máster", "tier": "Segunda División", "color": "#ff4d94", "promote": 2, "relegate": 2 },
+    { "id": "level",  "name": "Level",  "tier": "Tercera División", "color": "#8a7dff", "promote": 2, "relegate": 0 }
+  ],
+
+  "sections": [
+    { "id": "inicio",        "label": "Inicio" },
+    { "id": "clasificacion", "label": "Clasificación" },
+    { "id": "jornadas",      "label": "Jornadas" },
+    { "id": "directo",       "label": "En directo", "badge": "live" },
+    { "id": "equipos",       "label": "Equipos" },
+    { "id": "estadisticas",  "label": "Estadísticas" },
+    { "id": "calendario",    "label": "Calendario" },
+    { "id": "redes",         "label": "Redes sociales" }
+  ],
+
+  "socials": [
+    { "id": "twitter",   "name": "X",         "mark": "X",  "handle": "@StormLeagueRL",   "url": "https://x.com/" },
+    { "id": "instagram", "name": "Instagram", "mark": "IG", "handle": "@stormleague.rl",  "url": "https://www.instagram.com/" },
+    { "id": "twitch",    "name": "Twitch",    "mark": "TW", "handle": "stormleague",      "url": "https://www.twitch.tv/" },
+    { "id": "youtube",   "name": "YouTube",   "mark": "YT", "handle": "Storm League",     "url": "https://www.youtube.com/" },
+    { "id": "tiktok",    "name": "TikTok",    "mark": "TT", "handle": "@stormleague.rl",  "url": "https://www.tiktok.com/" },
+    { "id": "discord",   "name": "Discord",   "mark": "DC", "handle": "Comunidad Storm League", "url": "https://discord.com/" }
+  ]
+}
