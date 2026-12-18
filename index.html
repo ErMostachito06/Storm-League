@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Storm League</title>
+<meta name="claude:search" content="Web de una liga de eSports de Rocket League con tres divisiones: Élite, Máster y Level. Se consulta la clasificación, las jornadas y próximos partidos, el directo, los equipos con sus jugadores, las estadísticas, el calendario y las redes sociales. Estética oscura con acero cepillado y degradados magenta y naranja, como su logotipo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&family=Michroma&display=swap">
+<style>
+/* Diseño: cabecera fija de acero con navegación por secciones; portada con el emblema a la derecha;
+   cada sección es una vista que se cambia con el hash de la URL y se alimenta de /data/*.json. */
+:root {
+  color-scheme: dark;
+  --bg: #0a0a12;          /* negro azulado, como el fondo del emblema */
+  --surface: #13131e;
+  --surface-2: #1c1c2c;
+  --line: #2b2b40;
+  --fg: #ecedf6;
+  --muted: #9b9db8;
+  --steel: #c5cad6;       /* acero cepillado del logo */
+  --magenta: #ff3d8b;
+  --orange: #ff9d2e;
+  --good: #2fd6a2;
+  --bad: #ff5473;
+  --grad: linear-gradient(100deg, var(--magenta), var(--orange));
+  --font-display: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
+  --font-body: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-data: 'Barlow Semi Condensed', 'Barlow', system-ui, 'Segoe UI', sans-serif;
+}
+html { background: var(--bg); }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); }
+</style>
+<link rel="stylesheet" href="css/style.css">
+
+<div id="demo-bar" hidden></div>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="#inicio" aria-label="Storm League, inicio">
+      <img class="brand-logo" src="img/logo.webp" alt="" width="38" height="38">
+      <span class="brand-name">Storm League</span>
+    </a>
+    <nav id="nav" class="nav" aria-label="Secciones"></nav>
+  </div>
+</header>
+
+<main id="view"><div class="wrap view"><p class="loading">Cargando la liga…</p></div></main>
+
+<footer id="footer" class="site-footer"></footer>
+
+<!-- Orden de carga: núcleo, cálculos, componentes, una vista por sección, arranque. -->
+<script src="js/core.js"></script>
+<script src="js/compute.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/views/inicio.js"></script>
+<script src="js/views/clasificacion.js"></script>
+<script src="js/views/jornadas.js"></script>
+<script src="js/views/directo.js"></script>
+<script src="js/views/equipos.js"></script>
+<script src="js/views/estadisticas.js"></script>
+<script src="js/views/calendario.js"></script>
+<script src="js/views/redes.js"></script>
+<script src="js/main.js"></script>
+
+</body></html>
