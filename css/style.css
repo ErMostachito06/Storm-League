@@ -300,7 +300,8 @@ tr.zone-down td:first-child { box-shadow: inset 3px 0 0 var(--bad); }
 .admin-inline { grid-auto-flow: column; align-items: center; gap: .6rem; }
 .admin-inline .field { width: auto; min-width: 9rem; }
 .admin-msg { color: var(--steel); font-size: .95rem; }
-.admin-msg:empty { display: none; }
+  .admin-msg:empty { display: none; }
+  .admin-msg[data-tone="error"] { color: var(--bad); line-height: 1.5; overflow-wrap: anywhere; }
 .admin-session { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
 .admin-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .6rem; min-width: 0; }
 .admin-who .eyebrow { flex-basis: 100%; }
