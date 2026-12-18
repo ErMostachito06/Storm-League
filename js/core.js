@@ -2,6 +2,8 @@
 (function () {
   'use strict';
 
+  const FIREBASE_CONFIG_URL = new URL('firebase-config.js', document.currentScript ? document.currentScript.src : location.href + 'js/').href;
+
   const SL = (window.SL = {
     views: {},
     data: null,
@@ -65,14 +67,51 @@
   SL.byTime = (a, b) => (a.datetime < b.datetime ? -1 : a.datetime > b.datetime ? 1 : a.id.localeCompare(b.id));
 
   /* ---------- datos ---------- */
+  async function loadLocal(n) {
+    const r = await fetch('data/' + n + '.json');
+    if (!r.ok) throw new Error('No se encuentra data/' + n + '.json');
+    try { return await r.json(); } catch (e) { throw new Error('data/' + n + '.json no es un JSON válido'); }
+  }
+
+  const isEmpty = v => v == null || (typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length === 0);
+
+  /* Lee league/{section}.data de Firestore; devuelve null si no existe, está vacío o no se puede leer. */
+  async function loadRemote(names) {
+    try {
+      const { FIREBASE_SDK, firebaseConfig } = await import(FIREBASE_CONFIG_URL);
+      const [{ initializeApp, getApps }, fs] = await Promise.all([
+        import(FIREBASE_SDK + '/firebase-app.js'),
+        import(FIREBASE_SDK + '/firebase-firestore.js')
+      ]);
+      const app = getApps()[0] || initializeApp(firebaseConfig);
+      const db = fs.getFirestore(app);
+      const out = {};
+      await Promise.all(names.map(async n => {
+        try {
+          const snap = await fs.getDoc(fs.doc(db, 'league', n));
+          const data = snap.exists() ? snap.data().data : null;
+          out[n] = isEmpty(data) ? null : data;
+        } catch (e) {
+          console.warn('Firestore: no se pudo leer league/' + n + ' (' + (e.code || e.message) + '). Se usan los datos locales.');
+          out[n] = null;
+        }
+      }));
+      return out;
+    } catch (e) {
+      console.warn('Firestore no disponible, se usan los datos locales.', e);
+      return {};
+    }
+  }
+
+  const withTimeout = (p, ms, fallback) => Promise.race([p, new Promise(r => setTimeout(() => r(fallback), ms))]);
+
   SL.load = async function () {
     const names = ['config', 'teams', 'matches', 'stats'];
-    const res = await Promise.all(names.map(async n => {
-      const r = await fetch('data/' + n + '.json');
-      if (!r.ok) throw new Error('No se encuentra data/' + n + '.json');
-      try { return await r.json(); } catch (e) { throw new Error('data/' + n + '.json no es un JSON válido'); }
-    }));
+    const remote = await withTimeout(loadRemote(names.concat('divisions')), 6000, {});
+    const res = await Promise.all(names.map(n => remote[n] != null ? remote[n] : loadLocal(n)));
     const D = { config: res[0], teams: res[1], matches: res[2], stats: res[3], teamById: {}, divById: {} };
+    if (Array.isArray(remote.divisions) && remote.divisions.length) D.config.divisions = remote.divisions;
+    D.source = Object.fromEntries(names.map(n => [n, remote[n] != null ? 'firestore' : 'local']));
     D.divisions = D.config.divisions;
     D.divisions.forEach(d => { D.divById[d.id] = d; });
     D.teams.forEach(t => { t.players = t.players || []; D.teamById[t.id] = t; });
