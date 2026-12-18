@@ -30,8 +30,10 @@
       h('div', { class: 'footer-brand' },
         h('img', { src: 'img/logo.webp', alt: '', width: 44, height: 44 }),
         h('div', null, h('b', null, L.name), h('p', null, L.tagline))),
-      h('ul', { class: 'footer-links' }, (D.config.socials || []).map(s =>
-        h('li', null, h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.name))))));
+      h('div', { class: 'footer-side' },
+        h('ul', { class: 'footer-links' }, (D.config.socials || []).map(s =>
+          h('li', null, h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.name)))),
+        h('a', { class: 'footer-admin', href: 'admin.html' }, 'Acceso administración'))));
   }
 
   (async function boot() {

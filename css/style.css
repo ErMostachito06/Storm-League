@@ -275,7 +275,11 @@ tr.zone-down td:first-child { box-shadow: inset 3px 0 0 var(--bad); }
 .footer-brand p { color: var(--muted); font-size: .9rem; max-width: 40ch; }
 .footer-links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; align-content: flex-start; }
 .footer-links a { font: 600 .85rem var(--font-data); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
-.footer-links a:hover { color: var(--fg); }
+  .footer-links a:hover { color: var(--fg); }
+  .footer-side { display: flex; flex-direction: column; align-items: flex-end; gap: 1rem; }
+  .footer-admin { font: 600 .75rem var(--font-data); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: .45rem .8rem; }
+  .footer-admin:hover, .footer-admin:focus-visible { color: var(--fg); border-color: var(--muted); }
+  @media (max-width: 640px) { .footer-side { align-items: flex-start; } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
